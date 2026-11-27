@@ -116,7 +116,7 @@ pub fn parse(
               self,
               v: &str,
             ) -> ::std::result::Result<Self::Value, ::std::string::String> {
-              #field_type::from_str(#map_if_bool).map_err(|e| e.to_string())
+              #field_type::from_str(#map_if_bool).map_err(|e| ::std::string::ToString::to_string(&e))
             }
           }
         })

@@ -46,7 +46,7 @@ pub fn primitive_yaserde(input: TokenStream) -> TokenStream {
           ) -> ::std::result::Result<Self, ::std::string::String> {
               ::yaserde::primitives::deserialize_primitives(
                   reader,
-                  |s| #struct_name::from_str(s).map_err(|e| e.to_string()),
+                  |s| #struct_name::from_str(s).map_err(|e| ::std::string::ToString::to_string(&e)),
               )
           }
       }
@@ -109,7 +109,7 @@ fn extract_full_path(ast: &syn::DeriveInput) -> Result<TokenStream2, syn::Error>
     if let syn::Fields::Unnamed(fields) = &data_struct.fields {
       if let Some(syn::Type::Path(path)) = &fields.unnamed.first().map(|f| &f.ty) {
         return Ok(
-          quote! { <#path as ::std::str::FromStr>::from_str(s).map_err(|e| e.to_string())? },
+          quote! { <#path as ::std::str::FromStr>::from_str(s).map_err(|e| ::std::string::ToString::to_string(&e))? },
         );
       }
     }
